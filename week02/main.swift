@@ -1,6 +1,3 @@
-// week02 の演習を終えた main.swift を、このファイルに Upload files で上書きしてください。
-// 教材コードは swift-grammar-code の week02/main.swift を Raw 表示から全選択コピーして Xcode に貼ります。
-
 // week02: Optional
 // このプログラムは、week01 で作った名簿（名前から点数を引く辞書）を使って、
 // 名簿に載っている人と載っていない人を、落ちないように扱います。
@@ -115,22 +112,26 @@ print(describe(name: "鈴木", in: scoreOf))
 
 // 演習1: ?? を使って、山田一郎と鈴木の点数を取り出してください
 //        名簿に無い人は 0 点として扱います
-
-var yamadaScore = -1
-var suzukiPoint = -1
 // ここに書く
-
+var yamadaScore = scoreOf["山田一郎"] ?? 0
+var suzukiPoint = scoreOf["鈴木"] ?? 0
 check("演習1 山田一郎は91点", yamadaScore == 91)
 check("演習1 鈴木は名簿に無いので0点", suzukiPoint == 0)
 
 // 演習2: wanted を順に見て、名簿にある名前だけを found に集め、
 //        その人たちの点数の合計を foundTotal に入れてください。if let を使います
-
 let wanted = ["電子太郎", "鈴木", "グエン・アン", "田中"]
 var found: [String] = []
 var foundTotal = 0
 // ここに書く
-
+for name in wanted {
+    if let score = scoreOf[name] {
+        found.append(name)
+        foundTotal += score
+    }
+}
+print(found)
+print(foundTotal)
 check("演習2 見つかったのは2名", found.count == 2)
 check("演習2 並び順は wanted のまま", found == ["電子太郎", "グエン・アン"])
 check("演習2 2人の合計は154点", foundTotal == 154)
@@ -159,3 +160,89 @@ check("演習3 鈴木は名簿にありません", judge(name: "鈴木", in: sco
 //  連鎖して呼ぶ         if (s != null) s.length();        s?.count
 //  標準ライブラリの型    Optional<String>（Java 8 以降）     T? は言語そのものの機能
 //  取り違えたとき        NullPointerException（実行時）      コンパイル時にエラー。! を書いたときだけ実行時に落ちる
+
+let taro = scoreOf["電子太郎"]
+print(type(of:taro)) //Optional<Int>
+
+let suzuki = scoreOf["鈴木"]
+print(suzuki==nil) //true
+
+//print(taro+10)
+let name = "鈴木"
+if let score = scoreOf[name]{
+    print ("\(name)は\(score)点です")
+}else{
+    print("\(name)は名簿にありません")
+}
+
+if let score = scoreOf["山田一郎"]{
+    print(score + 5)
+} else {
+    print ("いません")
+}
+
+if let score = scoreOf["田中"] {
+    print(score + 5)
+} else {
+    print("いません")
+}
+
+let hanako = scoreOf["電子花子"]
+print(hanako == nil)
+
+if let score = scoreOf["山田一郎"]{
+    print("山田一郎は\(score)点です")
+}else{
+    print("山田一郎は名簿にありません")
+}
+
+let who = "田中"
+if let score = scoreOf[who]{
+    print("\(who)は \(score) 点です")
+} else {
+    print("\(who)は名簿にありません")
+}
+
+let student = "電子花子"
+if let score = scoreOf [student]{
+    if score > 60{
+        print("合格です")
+    } else {
+        print("再テストです")
+    }
+} else {
+    print("名簿にありません")
+}
+let name2 = "鈴木"
+if let score = scoreOf[name2]{
+    print("\(name2)は \(score)点です")
+}else{
+    print("\(name2)は名簿にありません")
+}
+
+let member = "グエン・アン"
+if let score = scoreOf[member]{
+    print("\(member)は\(score)点です")
+} else {
+    print("\(member)は名簿にありません")
+}
+
+let guestScore = scoreOf["鈴木"] ?? 0
+print(guestScore)             // 0
+print(type(of: guestScore))   // Int
+
+let taroPoint = scoreOf["電子太郎"] ?? 0
+print(taroPoint)              // 82
+
+let visitors = ["山田一郎", "高橋", "電子花子"]
+var visitorTotal = 0
+for visitor in visitors{
+    if let score = scoreOf[visitor] {
+        print("\(visitor)は \(score) 点です")
+        visitorTotal += score
+    }
+}
+print(visitorTotal)
+// 山田一郎は 91 点です
+// 電子花子は 55 点です
+// 146
