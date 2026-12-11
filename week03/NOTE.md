@@ -8,7 +8,7 @@ func printScore(name: String, score: Int) {
 }
 printScore("電子太郎", 82)
 ```
-が何コンパイルエラーになるか
+がどんなコンパイルエラーになるのか？
 # 聞いた相手(生成AI・友達・先生):
 ### 
 生成AI（chatgpt）
